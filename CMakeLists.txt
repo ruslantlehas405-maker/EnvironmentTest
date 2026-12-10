@@ -19,3 +19,10 @@ add_executable(lab2
 enable_testing()
 add_test(NAME Lab1Tests COMMAND lab1 test)
 add_test(NAME Lab2Tests COMMAND lab2 test)
+add_executable(lab3
+    src/lab3/main_lab3.cpp
+    src/lab3/Sorting.cpp
+    src/lab3/tests_lab3.cpp
+)
+
+add_test(NAME Lab3Tests COMMAND lab3 test)
