@@ -26,3 +26,22 @@ add_executable(lab3
 )
 
 add_test(NAME Lab3Tests COMMAND lab3 test)
+
+# --- Лабораторная 4: Boost ---
+find_package(Boost 1.80.0 REQUIRED COMPONENTS program_options unit_test_framework date_time)
+
+if(Boost_FOUND)
+    add_library(lab4_core
+        src/lab4/DateTimeConverter.cpp
+    )
+    target_include_directories(lab4_core PUBLIC src/lab4)
+    target_link_libraries(lab4_core PUBLIC Boost::date_time)
+
+    add_executable(lab4 src/lab4/main_lab4.cpp)
+    target_link_libraries(lab4 PRIVATE lab4_core Boost::program_options)
+
+    add_executable(lab4_tests src/lab4/tests_lab4.cpp)
+    target_link_libraries(lab4_tests PRIVATE lab4_core Boost::unit_test_framework Boost::date_time)
+
+    add_test(NAME Lab4Tests COMMAND lab4_tests)
+endif()
