@@ -4,17 +4,18 @@ project(EnvironmentTest LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Собираем исполняемый файл. 
-# Обязательно указываем оба .cpp файла, иначе компилятор не увидит MassConverter.
-add_executable(EnvironmentTest 
-    src/main.cpp 
-    src/MassConverter.cpp
+add_executable(lab1
+    src/lab1/main_lab1.cpp
+    src/lab1/length.cpp
+    src/lab1/tests_lab1.cpp
 )
 
-# Включаем систему тестирования CTest (требование задания)
-enable_testing()
+add_executable(lab2
+    src/lab2/main_lab2.cpp
+    src/lab2/mass.cpp
+    src/lab2/tests_lab2.cpp
+)
 
-# Регистрируем наш тест. 
-# CTest запустит EnvironmentTest.exe с аргументом "test".
-# Если программа вернет 0 (все тесты прошли), CTest засчитает успех.
-add_test(NAME BasicUTRunner COMMAND EnvironmentTest test)
+enable_testing()
+add_test(NAME Lab1Tests COMMAND lab1 test)
+add_test(NAME Lab2Tests COMMAND lab2 test)
